@@ -104,7 +104,7 @@ do
 end
 
 local autoFarmEnabled = false
-local CoinType = "Snow Token"
+local CoinType = "SnowToken"
 local FarmMethod = "Under"
 local TweenSpeed = 23
 local TweenDelay = 0
@@ -119,6 +119,12 @@ local antiFlingEnabled = false
 local disableRenderingEnabled = false
 local isFirstCoinOfRound = true
 local bagIsFull = false
+
+local CoinIdMap = {
+    ["Coin"] = "Coin",
+    ["Candy"] = "Candy",
+    ["Snow Token"] = "SnowToken",
+}
 
 local function SetPosAndLieDown(hrp, pos)
     if not hrp then return end
@@ -1311,7 +1317,7 @@ CreateToggle("Auto Farm", 1, function(state)
 end)
 
 CreateDropdown("Farm Currency", {"Coin", "Candy", "Snow Token"}, "Snow Token", 2, function(selected)
-    CoinType = selected
+    CoinType = CoinIdMap[selected] or selected
 end)
 
 CreateDropdown("Farm Method", {"Under", "Default"}, "Under", 3, function(selected)
